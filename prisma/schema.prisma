@@ -13,3 +13,23 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+model Player {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  playerState PlayerState?
+}
+
+model PlayerState {
+  id         Int @id @default(autoincrement())
+  money      Int
+  health     Int
+  reputation Int
+  happiness  Int
+
+  playerId   Int    @unique
+  player     Player @relation(fields: [playerId], references: [id])
+}
