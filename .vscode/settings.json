@@ -18,5 +18,6 @@
     "titleBar.inactiveBackground": "#4682b499",
     "titleBar.inactiveForeground": "#e7e7e799"
   },
-  "peacock.remoteColor": "steelblue"
+  "peacock.remoteColor": "steelblue",
+  "prisma.pinToPrisma6": true
 }
