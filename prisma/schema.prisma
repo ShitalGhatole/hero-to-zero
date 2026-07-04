@@ -13,6 +13,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+//Player Schema
 model Player {
   id        Int      @id @default(autoincrement())
   name      String   @unique
@@ -22,13 +23,62 @@ model Player {
   playerState PlayerState?
 }
 
+//PlayerState Schema
 model PlayerState {
-  id         Int @id @default(autoincrement())
-  money      Int
-  health     Int
-  reputation Int
-  happiness  Int
+  id            Int    @id @default(autoincrement())
+  money         Int
+  health        Int
+  reputation    Int
+  happiness     Int
 
-  playerId   Int    @unique
-  player     Player @relation(fields: [playerId], references: [id]) //player = property, Player = Type (not db column)
+  playerId      Int    @unique
+  player        Player @relation(fields: [playerId], references: [id]) //player = property, Player = Type (not db column)
+
+  currentTierId Int?
+  currentTier   Tier?   @relation(fields: [currentTierId], references: [id]) 
+}
+
+//Tier Schema
+model Tier {
+  id           Int      @id @default(autoincrement())
+
+  name         String   @unique
+  title        String
+  tierOrder    Int      @unique
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  events       Event[]
+  playerStates PlayerState[]
+}
+
+// Event Schema 
+model Event {
+  id          Int      @id @default(autoincrement())
+
+  title       String
+  description String
+
+  tierId      Int
+  tier        Tier     @relation(fields: [tierId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  choices     Choice[]
+}
+
+// Choice Schema 
+model Choice {
+  id          Int    @id @default(autoincrement())
+
+  buttonLabel String
+  outcomeText String
+
+  eventId     Int
+  event       Event  @relation(fields: [eventId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

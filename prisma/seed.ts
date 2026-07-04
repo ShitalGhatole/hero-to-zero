@@ -1,7 +1,34 @@
+import { tiers } from "@/game/tiers";
 import { prisma } from "@/lib/prisma"
 
 async function main () {
   console.log("Seeding...");
+
+  for (const tier of tiers) {
+    await prisma.tier.upsert({
+      where: {
+        name: tier.name
+      },
+
+      update: {
+        ...tier
+      },
+
+      create: {
+        ...tier
+      }
+    })
+  }
+
+  const opalTier = await prisma.tier.findUnique({
+    where: {
+      name: "Opal"
+    }
+  })
+
+  if (!opalTier) {
+    throw new Error("Opal tier not found!")
+  }
   
   const player = await prisma.player.upsert({
     where: {
@@ -20,6 +47,7 @@ async function main () {
     health: 100,
     reputation: 100,
     happiness: 100,
+    currentTierId: opalTier.id,
   }
 
   await prisma.playerState.upsert({
