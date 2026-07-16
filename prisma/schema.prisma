@@ -15,10 +15,10 @@ datasource db {
 
 //Player Schema
 model Player {
-  id        Int      @id @default(autoincrement())
-  name      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   playerState PlayerState?
 }
@@ -34,8 +34,11 @@ model PlayerState {
   playerId      Int    @unique
   player        Player @relation(fields: [playerId], references: [id]) //player = property, Player = Type (not db column)
 
-  currentTierId Int?
-  currentTier   Tier?   @relation(fields: [currentTierId], references: [id]) 
+  currentTierId Int
+  currentTier   Tier   @relation(fields: [currentTierId], references: [id]) 
+
+  activeEventId Int?
+  activeEvent   Event?  @relation(fields: [activeEventId], references: [id])
 }
 
 //Tier Schema
@@ -55,30 +58,36 @@ model Tier {
 
 // Event Schema 
 model Event {
-  id          Int      @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
 
-  title       String
-  description String
+  eventCode     String   @unique
 
-  tierId      Int
-  tier        Tier     @relation(fields: [tierId], references: [id])
+  title         String
+  description   String
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  tierId        Int
+  tier          Tier     @relation(fields: [tierId], references: [id])
 
-  choices     Choice[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  choices       Choice[]
+
+  activePlayers PlayerState[]
 }
 
 // Choice Schema 
 model Choice {
-  id          Int    @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
+
+  choiceCode  String   @unique
 
   buttonLabel String
   outcomeText String
 
   eventId     Int
-  event       Event  @relation(fields: [eventId], references: [id])
+  event       Event    @relation(fields: [eventId], references: [id])
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

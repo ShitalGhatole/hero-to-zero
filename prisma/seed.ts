@@ -1,3 +1,4 @@
+import { events } from "@/game/events";
 import { tiers } from "@/game/tiers";
 import { prisma } from "@/lib/prisma"
 
@@ -29,6 +30,59 @@ async function main () {
   if (!opalTier) {
     throw new Error("Opal tier not found!")
   }
+
+  for (const event of events) {
+    const tier = await prisma.tier.findUnique({
+      where: {
+        name: event.tier
+      }
+    })
+
+    if (!tier) {
+      throw new Error(`Tier "${event.tier}" not found.`)
+    }
+
+    const createdEvent = await prisma.event.upsert({
+      where: {
+        eventCode: event.eventCode
+      },
+
+      update: {
+        title: event.title,
+        description: event.description,
+        tierId: tier.id
+      }, 
+
+      create: {
+        eventCode: event.eventCode,
+        title: event.title,
+        description: event.description,
+        tierId: tier.id
+      }
+    })
+    
+    for (const choice of event.choices) {
+      await prisma.choice.upsert({
+        where: {
+          choiceCode: choice.choiceCode
+        },
+  
+        update: {
+          buttonLabel: choice.buttonLabel,
+          outcomeText: choice.outcomeText,
+          eventId: createdEvent.id
+        },
+  
+        create: {
+          choiceCode: choice.choiceCode,
+          buttonLabel: choice.buttonLabel,
+          outcomeText: choice.outcomeText,
+          eventId: createdEvent.id
+        }
+      })
+    }
+  }
+
   
   const player = await prisma.player.upsert({
     where: {

@@ -2,7 +2,7 @@ export const tiers = [
   {
     name: "Opal",
     title: "The Untouchable",
-    tierOrder: 1
+    tierOrder: 1,
   },
   {
     name: "Diamond",
