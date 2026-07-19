@@ -83,6 +83,19 @@ async function main () {
     }
   }
 
+  const opalEvents = await prisma.event.findMany({
+    where: {
+      tier: {
+        name: "Opal",
+      }
+    }
+  })
+
+  if (opalEvents.length === 0) {
+    throw new Error("No Opal events found.")
+  }
+
+  const randomEvent = opalEvents[Math.floor(Math.random() * opalEvents.length)]
   
   const player = await prisma.player.upsert({
     where: {
@@ -102,6 +115,7 @@ async function main () {
     reputation: 100,
     happiness: 100,
     currentTierId: opalTier.id,
+    activeEventId: randomEvent.id
   }
 
   await prisma.playerState.upsert({
