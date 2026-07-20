@@ -70,14 +70,22 @@ async function main () {
         update: {
           buttonLabel: choice.buttonLabel,
           outcomeText: choice.outcomeText,
-          eventId: createdEvent.id
+          eventId: createdEvent.id,
+          moneyChange: choice.effects.money,
+          healthChange: choice.effects.health,
+          reputationChange: choice.effects.reputation,
+          happinessChange: choice.effects.happiness,
         },
   
         create: {
           choiceCode: choice.choiceCode,
           buttonLabel: choice.buttonLabel,
           outcomeText: choice.outcomeText,
-          eventId: createdEvent.id
+          eventId: createdEvent.id,
+          moneyChange: choice.effects.money,
+          healthChange: choice.effects.health,
+          reputationChange: choice.effects.reputation,
+          happinessChange: choice.effects.happiness,
         }
       })
     }

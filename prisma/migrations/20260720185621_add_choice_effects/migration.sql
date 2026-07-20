@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Choice" ADD COLUMN     "happinessChange" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "healthChange" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "moneyChange" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "reputationChange" INTEGER NOT NULL DEFAULT 0;
